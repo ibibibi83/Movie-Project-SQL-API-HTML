@@ -1,4 +1,4 @@
-import movie_storage_sql as storage
+import storage.movie_storage_sql as storage
 
 def read_HTML(file_path):
   """ Reads the data from the HTML file"""
@@ -14,13 +14,13 @@ def serialize_movie_grid(movie_name, data):
   HTML_text = ""
   try:
 
-    HTML_text += '  <li>\n'
+    
     HTML_text += '    <div class="movie">\n'
     HTML_text += f'      <img class="movie-poster" src="{data["poster"]}" />\n'
     HTML_text += f'      <div class="movie-title">{movie_name}</div>\n'
     HTML_text += f'      <div class="movie-year">{data["year"]}</div>\n'
-    HTML_text += '    </div>\n'
-    HTML_text += '  </li>\n'
+    HTML_text += '    </div\n'
+    
 
   except KeyError:
     HTML_text += "\n"
@@ -52,7 +52,7 @@ def generate_web():
 
 
   # Creating a new HTML file with the new HTML text
-  with open("movies_choice.html", "w") as movies_HTML:
+  with open("index.html", "w") as movies_HTML:
     movies_HTML.write(final_HTML)
 
 

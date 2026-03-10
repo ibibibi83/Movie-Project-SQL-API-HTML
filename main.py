@@ -1,4 +1,4 @@
-from movies import print_menu, user_input
+from utils.movies import print_menu, user_input
 
 def main():
     """

@@ -1,14 +1,12 @@
-import movie_storage_sql as storage
+import storage.movie_storage_sql as storage
 import requests
-import website_generator
+import utils.website_generator
 import os
 from dotenv import load_dotenv
 import sys
 
 load_dotenv()
-print("start")
 API_KEY = os.getenv('API_KEY')
-print(API_KEY)
 
 def command_list_movies():
     """This function retrieves and displays all movies from the SQL database."""
@@ -48,14 +46,14 @@ def command_add_movie():
     if response.status_code == requests.codes.ok:
         movie_data = response.json()
 
-        title = movie_data["Title"]
-        year = int(movie_data["Year"])
-        if movie_data["imdbRating"] == "N/A":
+        title = movie_data.get("Title")
+        year = int(movie_data.get("Year"))
+        if movie_data.get("imdbRating") == "N/A":
             rating = 0.0
         else:
-            rating = float(movie_data["imdbRating"])
+            rating = float(movie_data.get("imdbRating"))
 
-        poster = movie_data["Poster"]
+        poster = movie_data.get("Poster")
 
         # Adding in the SQL Database
         storage.add_movie(title, year, rating, poster)
